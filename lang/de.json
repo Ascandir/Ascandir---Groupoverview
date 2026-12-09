@@ -42,6 +42,11 @@
       "ShowSlots": {
         "Name": "Zauberplätze anzeigen",
         "Hint": "Legt für alle Spieler fest, ob Zauberplätze in der Gruppenanzeige angezeigt werden."
+      },
+      "Move": {
+        "Name": "Gruppenfenster verschieben",
+        "Label": "Fenster verschieben",
+        "Hint": "Entsperrt die Gruppenanzeige, damit du sie verschieben und skalieren kannst. Fixiert wird sie über den Knopf links in der Werkzeugleiste."
       }
     },
     "Editor": {

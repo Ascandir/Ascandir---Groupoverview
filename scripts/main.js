@@ -523,6 +523,17 @@ class PartyEditor extends ApplicationV2 {
   }
 }
 
+/** Knopf in den Moduleinstellungen: Fenster entsperren und Einstellungen schließen. */
+class MoveWindowButton extends ApplicationV2 {
+  async render() {
+    for ( const app of foundry.applications.instances.values() ) {
+      if ( app.id === "settings-config" ) app.close();
+    }
+    setUnlocked(true);
+    return this;
+  }
+}
+
 /* -------------------------------------------- */
 /*  Einstellungen & Hooks                       */
 /* -------------------------------------------- */
@@ -538,6 +549,14 @@ Hooks.once("init", () => {
     icon: "fa-solid fa-users",
     type: PartyEditor,
     restricted: true
+  });
+  game.settings.registerMenu(ID, "moveWindow", {
+    name: "APO.Settings.Move.Name",
+    label: "APO.Settings.Move.Label",
+    hint: "APO.Settings.Move.Hint",
+    icon: "fa-solid fa-up-down-left-right",
+    type: MoveWindowButton,
+    restricted: false
   });
   game.settings.register(ID, "hpMode", {
     name: "APO.Settings.HpMode.Name", hint: "APO.Settings.HpMode.Hint",

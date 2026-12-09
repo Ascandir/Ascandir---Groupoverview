@@ -42,6 +42,11 @@
       "ShowSlots": {
         "Name": "Show spell slots",
         "Hint": "Sets for all players whether spell slots are shown in the party overview."
+      },
+      "Move": {
+        "Name": "Move party window",
+        "Label": "Move window",
+        "Hint": "Unlocks the party overview so you can move and scale it. Lock it again with the button in the left toolbar."
       }
     },
     "Editor": {
