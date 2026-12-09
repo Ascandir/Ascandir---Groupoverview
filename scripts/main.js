@@ -41,17 +41,46 @@ function getPortrait(actor) {
   return actor.img || actor.prototypeToken?.texture?.src;
 }
 
+/** Das Actor-Objekt, das gerade auf der Szene steht (bei nicht verknüpften Token der Token-Actor). */
+function liveActor(actor) {
+  try {
+    return actor.getActiveTokens(false, true)?.find(t => t.actor)?.actor ?? actor;
+  } catch ( e ) {
+    return actor;
+  }
+}
+
 function getStatuses(actor) {
   const list = [];
-  const seen = new Set();
-  for ( const effect of actor.temporaryEffects ?? [] ) {
-    if ( effect.disabled || effect.isSuppressed ) continue;
-    const img = effect.img;
-    if ( !img ) continue;
-    const key = `${img}|${effect.name}`;
-    if ( seen.has(key) ) continue;
-    seen.add(key);
-    list.push({ img, name: effect.name });
+  const seenStatus = new Set();
+  const seenImg = new Set();
+  const add = (img, name, ids = []) => {
+    if ( !img ) return;
+    if ( ids.length && ids.every(id => seenStatus.has(id)) ) return;
+    const key = `${img}|${name}`;
+    if ( seenImg.has(key) ) return;
+    ids.forEach(id => seenStatus.add(id));
+    seenImg.add(key);
+    list.push({ img, name });
+  };
+
+  // 1) Aktive Effekte (vom Actor und von Items), die Zustände setzen oder temporär sind
+  const effects = actor.appliedEffects ?? Array.from(actor.allApplicableEffects?.() ?? actor.effects ?? []);
+  for ( const effect of effects ) {
+    if ( !effect || effect.disabled || effect.isSuppressed ) continue;
+    const statuses = Array.from(effect.statuses ?? []);
+    if ( !statuses.length && !effect.isTemporary ) continue;
+    add(effect.img ?? effect.icon, effect.name, statuses);
+  }
+
+  // 2) Zustände, die nur als Status am Actor hängen (Fallback)
+  for ( const id of actor.statuses ?? [] ) {
+    if ( seenStatus.has(id) ) continue;
+    const cfg = CONFIG.statusEffects?.find(e => e.id === id);
+    const cond = CONFIG.DND5E?.conditionTypes?.[id];
+    const img = cfg?.img ?? cfg?.icon ?? cond?.img ?? cond?.icon;
+    const name = game.i18n.localize(cfg?.name ?? cond?.name ?? cond?.label ?? id);
+    add(img, name, [id]);
   }
   return list;
 }
@@ -81,7 +110,8 @@ function getActiveCombatantActorId() {
 /*  Darstellung                                 */
 /* -------------------------------------------- */
 
-function memberHTML(actor, activeId) {
+function memberHTML(baseActor, activeId) {
+  const actor = liveActor(baseActor);
   const hp = actor.system?.attributes?.hp ?? {};
   const max = Number(hp.effectiveMax ?? hp.max) || 0;
   const value = Number(hp.value) || 0;
@@ -112,11 +142,12 @@ function memberHTML(actor, activeId) {
   }
 
   const hpText = showExact
-    ? `${value}/${max}${temp ? ` <span class="temp" data-tooltip="${esc(L("Temp"))}">+${temp}</span>` : ""}`
+    ? `<b>${value}</b><span class="sep">/</span>${max}${temp ? ` <b class="temp" data-tooltip="${esc(L("Temp"))}">+${temp}</b>` : ""}`
     : "";
+  const tempPct = Math.min(100, max ? temp / max * 100 : 0);
 
   return `
-  <div class="apo-member ${actor.id === activeId ? "active" : ""} hp-${hpClass}" data-actor-id="${actor.id}">
+  <div class="apo-member ${baseActor.id === activeId ? "active" : ""} hp-${hpClass}" data-actor-id="${baseActor.id}">
     <div class="apo-portrait"><img src="${esc(getPortrait(actor))}" alt=""></div>
     <div class="apo-body">
       <div class="apo-head">
@@ -124,8 +155,9 @@ function memberHTML(actor, activeId) {
         <span class="apo-ac" data-tooltip="${esc(L("AC"))}"><i class="fa-solid fa-shield"></i>${esc(ac)}</span>
       </div>
       <div class="apo-hp">
-        <div class="bar"><div class="fill" style="width:${pct}%"></div>${temp ? `<div class="tempfill" style="width:${Math.min(100, max ? temp / max * 100 : 0)}%"></div>` : ""}</div>
-        ${hpText ? `<span class="txt">${hpText}</span>` : ""}
+        <div class="fill" style="width:${pct}%"></div>
+        ${temp ? `<div class="tempfill" style="width:${tempPct}%"></div>` : ""}
+        <small>TP</small>${hpText ? `<span class="txt">${hpText}</span>` : ""}
       </div>
       ${death}
       ${statuses ? `<div class="apo-status">${statuses}</div>` : ""}
@@ -137,7 +169,7 @@ function memberHTML(actor, activeId) {
 function ensureElement() {
   if ( state.el ) return state.el;
   const el = document.createElement("section");
-  el.id = "ascandir-party-overview";
+  el.id = "ascandir-groupoverview";
   el.addEventListener("pointerdown", onPointerDown);
   el.addEventListener("wheel", onWheel, { passive: false });
   el.addEventListener("click", onClick);
@@ -147,8 +179,42 @@ function ensureElement() {
   return el;
 }
 
+/* Design vom Ascandir Combat HUD übernehmen (inkl. Themer-Designs) */
+const THEME_VARS = [
+  "--ach-font-head", "--ach-font-body", "--ach-wood", "--ach-wood-2", "--ach-wood-hi",
+  "--ach-frame", "--ach-frame-hi", "--ach-frame-dark", "--ach-parchment", "--ach-parchment-2",
+  "--ach-text", "--ach-text-dim", "--ach-banner", "--ach-banner-text", "--ach-hp", "--ach-hp-temp",
+  "--ach-highlight", "--ach-tex-grain", "--ach-bg-panel"
+];
+
+function syncTheme() {
+  const el = state.el;
+  if ( !el ) return;
+  for ( const v of THEME_VARS ) el.style.removeProperty(v);
+  if ( !game.modules.get("ascandir-combat-hud")?.active ) return;
+  let source = document.querySelector(".ach-hud");
+  let temp = null;
+  if ( !source ) {
+    // HUD gerade nicht sichtbar: unsichtbares Muster-Element mit dem gewählten Design anlegen
+    let theme = "rustic";
+    try { theme = game.settings.get("ascandir-combat-hud", "theme") || "rustic"; } catch ( e ) { /* egal */ }
+    temp = document.createElement("div");
+    temp.className = `ach-hud ach-theme-${String(theme).replace(/[^a-z0-9_-]/gi, "-")}`;
+    temp.style.cssText = "position:fixed;left:-9999px;top:-9999px;visibility:hidden;";
+    document.body.appendChild(temp);
+    source = temp;
+  }
+  const cs = getComputedStyle(source);
+  for ( const v of THEME_VARS ) {
+    const val = cs.getPropertyValue(v).trim();
+    if ( val ) el.style.setProperty(v, val);
+  }
+  temp?.remove();
+}
+
 function render() {
   const el = ensureElement();
+  syncTheme();
   const visible = game.settings.get(ID, "visible");
   const members = getMembers();
   el.classList.toggle("hidden", !visible);
@@ -342,7 +408,7 @@ const { ApplicationV2 } = foundry.applications.api;
 
 class PartyEditor extends ApplicationV2 {
   static DEFAULT_OPTIONS = {
-    id: "ascandir-party-overview-editor",
+    id: "ascandir-groupoverview-editor",
     tag: "form",
     window: { title: "APO.Editor.Title", icon: "fa-solid fa-users", resizable: true },
     position: { width: 420, height: "auto" },
@@ -485,7 +551,13 @@ const effectActor = (effect) => {
   return p instanceof Actor ? p : p?.parent instanceof Actor ? p.parent : null;
 };
 
+Hooks.on("clientSettingChanged", (key) => {
+  if ( key === "ascandir-combat-hud.theme" ) setTimeout(render, 100);
+});
+
 Hooks.on("updateActor", (actor) => { if ( isMember(actor) ) scheduleRender(); });
+Hooks.on("updateToken", (token) => { if ( isMember(token.actor) || isMember(game.actors.get(token.actorId)) ) scheduleRender(); });
+Hooks.on("canvasReady", scheduleRender);
 Hooks.on("deleteActor", (actor) => { if ( isMember(actor) ) scheduleRender(); });
 for ( const h of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"] ) {
   Hooks.on(h, (effect) => { if ( isMember(effectActor(effect)) ) scheduleRender(); });
