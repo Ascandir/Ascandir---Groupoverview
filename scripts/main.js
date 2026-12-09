@@ -110,6 +110,18 @@ function getActiveCombatantActorId() {
 /*  Darstellung                                 */
 /* -------------------------------------------- */
 
+/** Geheime Todesrettungswürfe (Ascandir - DnD5e Automations): dann sieht nur der SL sie. */
+function secretDeathSaves() {
+  const mod = "ascandir-dnd5e-action-economy";
+  if ( !game.modules.get(mod)?.active ) return false;
+  try { return !!game.settings.get(mod, "hideDeathSaves"); } catch ( e ) { return false; }
+}
+
+function canSeeDeathSaves(actor) {
+  if ( game.user.isGM ) return true;
+  return actor.isOwner && !secretDeathSaves();
+}
+
 function injuryLevel(actor, value, max) {
   if ( actor.statuses?.has("dead") ) return "dead";
   if ( max <= 0 ) return "unhurt";
@@ -147,7 +159,7 @@ function memberHTML(baseActor, activeId) {
 
   let death = "";
   const ds = actor.system?.attributes?.death;
-  if ( value <= 0 && max > 0 && ds && actor.type === "character" && (game.user.isGM || actor.isOwner) ) {
+  if ( value <= 0 && max > 0 && ds && actor.type === "character" && canSeeDeathSaves(actor) ) {
     const mk = (n, cls) => Array.from({ length: 3 }, (_, i) => `<i class="${i < n ? cls : ""}"></i>`).join("");
     death = `<div class="apo-death" data-tooltip="${esc(L("DeathSaves"))}">
       <span class="succ">${mk(ds.success ?? 0, "on")}</span><span class="fail">${mk(ds.failure ?? 0, "on")}</span></div>`;
@@ -577,6 +589,10 @@ const effectActor = (effect) => {
   const p = effect?.parent;
   return p instanceof Actor ? p : p?.parent instanceof Actor ? p.parent : null;
 };
+
+Hooks.on("updateSetting", (setting) => {
+  if ( setting.key === "ascandir-dnd5e-action-economy.hideDeathSaves" ) scheduleRender();
+});
 
 Hooks.on("clientSettingChanged", (key) => {
   if ( key === "ascandir-combat-hud.theme" ) setTimeout(render, 100);
