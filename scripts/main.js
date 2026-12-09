@@ -557,6 +557,16 @@ Hooks.once("init", () => {
   });
 });
 
+/* SL-Einstellungen (TP-Anzeige, Zauberplätze) vor Spielern komplett verbergen */
+const GM_ONLY = ["hpMode", "showSlots"];
+Hooks.on("renderSettingsConfig", (app, html) => {
+  if ( game.user.isGM ) return;
+  const root = html instanceof HTMLElement ? html : html?.[0];
+  for ( const key of GM_ONLY ) {
+    root?.querySelector(`[name="${ID}.${key}"]`)?.closest(".form-group")?.remove();
+  }
+});
+
 Hooks.once("ready", () => {
   render();
   window.addEventListener("resize", () => applyPosition());
