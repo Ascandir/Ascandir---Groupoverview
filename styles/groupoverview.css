@@ -237,3 +237,30 @@
 .apo-hp.apo-injury.injury-unhurt .txt { color: var(--ach-text-dim); }
 .apo-hp.apo-injury.injury-dead .txt,
 .apo-hp.apo-injury.injury-down .txt { font-style: italic; }
+
+/* ---------- Feste Kartenhöhe: wächst nicht durch Zustände/Todesrettungswürfe ---------- */
+.apo-member { height: 66px; align-items: flex-start; overflow: hidden; }
+#ascandir-groupoverview.with-slots .apo-member { height: 79px; }
+.apo-body { gap: 3px; height: 100%; }
+.apo-head { flex: 0 0 18px; height: 18px; }
+.apo-hp { flex: 0 0 18px; }
+.apo-status {
+  flex: 0 0 17px; height: 17px;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 2px;
+  overflow: hidden;
+}
+.apo-status img { flex: 0 0 17px; }
+.apo-status .apo-death { flex: 0 0 auto; margin-right: 5px; }
+.apo-status .more {
+  flex: 0 0 auto; height: 17px; min-width: 17px; padding: 0 3px;
+  display: grid; place-items: center;
+  font-size: 10px; font-weight: 700;
+  color: var(--ach-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--ach-frame); border-radius: 2px;
+}
+.apo-slots { flex: 0 0 11px; height: 11px; flex-wrap: nowrap; overflow: hidden; align-items: center; }
+.apo-slots em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--ach-frame-hi); }
+.apo-slots em.empty { color: var(--ach-text-dim); opacity: 0.6; }
+.apo-slots:has(em) { gap: 1px 5px; }
+.apo-slots:has(em) b { font-family: var(--ach-font-body); font-size: 8px; margin: 0 1px 0 0; opacity: 0.8; }

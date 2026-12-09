@@ -93,11 +93,11 @@ function getSlots(actor) {
     const s = spells[`spell${lvl}`];
     const max = Number(s?.max) || 0;
     if ( max <= 0 ) continue;
-    out.push({ label: ROMAN[lvl], title: F("Slots", { level: lvl }), value: Number(s.value) || 0, max });
+    out.push({ label: ROMAN[lvl], short: String(lvl), title: F("Slots", { level: lvl }), value: Number(s.value) || 0, max });
   }
   const pact = spells.pact;
   if ( (Number(pact?.max) || 0) > 0 ) {
-    out.push({ label: `P${ROMAN[pact.level] ?? ""}`, title: `${L("Pact")} (${pact.level})`, value: Number(pact.value) || 0, max: Number(pact.max) });
+    out.push({ label: `P${ROMAN[pact.level] ?? ""}`, short: "P", title: `${L("Pact")} (${pact.level})`, value: Number(pact.value) || 0, max: Number(pact.max) });
   }
   return out;
 }
@@ -120,6 +120,18 @@ function secretDeathSaves() {
 function canSeeDeathSaves(actor) {
   if ( game.user.isGM ) return true;
   return actor.isOwner && !secretDeathSaves();
+}
+
+/** Zustände in einer festen Zeile: passt nicht alles hinein, gibt es ein „+N“ mit Tooltip. */
+function statusRow(list, withDeath) {
+  const room = withDeath ? 4 : 7;
+  const shown = list.length > room ? list.slice(0, room - 1) : list;
+  const rest = list.slice(shown.length);
+  let html = shown.map(s => `<img src="${esc(s.img)}" data-tooltip="${esc(s.name)}" alt="">`).join("");
+  if ( rest.length ) {
+    html += `<span class="more" data-tooltip="${esc(rest.map(r => r.name).join(", "))}">+${rest.length}</span>`;
+  }
+  return html;
 }
 
 function injuryLevel(actor, value, max) {
@@ -145,15 +157,18 @@ function memberHTML(baseActor, activeId) {
   const showExact = game.user.isGM || actor.isOwner || game.settings.get(ID, "hpMode") === "exact";
   const hpClass = pct <= 0 ? "down" : pct <= 25 ? "crit" : pct <= 50 ? "hurt" : "ok";
 
-  const statuses = getStatuses(actor).map(s =>
-    `<img src="${esc(s.img)}" data-tooltip="${esc(s.name)}" alt="">`).join("");
+  const statusList = getStatuses(actor);
 
   let slots = "";
   if ( game.settings.get(ID, "showSlots") ) {
-    slots = getSlots(actor).map(s => {
-      const pips = Array.from({ length: s.max }, (_, i) =>
-        `<i class="${i < s.value ? "on" : ""}"></i>`).join("");
-      return `<span class="slot" data-tooltip="${esc(s.title)}: ${s.value}/${s.max}"><b>${s.label}</b>${pips}</span>`;
+    const list = getSlots(actor);
+    // Viele Plätze (hohe Stufen): kompakt als Zahl, damit die Zeile nicht überläuft
+    const compact = list.reduce((n, s) => n + s.max, 0) + list.length * 2 > 22;
+    slots = list.map(s => {
+      const inner = compact
+        ? `<em class="${s.value ? "" : "empty"}">${s.value}</em>`
+        : Array.from({ length: s.max }, (_, i) => `<i class="${i < s.value ? "on" : ""}"></i>`).join("");
+      return `<span class="slot" data-tooltip="${esc(s.title)}: ${s.value}/${s.max}"><b>${compact ? s.short : s.label}</b>${inner}</span>`;
     }).join("");
   }
 
@@ -190,9 +205,8 @@ function memberHTML(baseActor, activeId) {
         <span class="apo-ac" data-tooltip="${esc(L("AC"))}"><i class="fa-solid fa-shield"></i>${esc(ac)}</span>
       </div>
       ${hpBlock}
-      ${death}
-      ${statuses ? `<div class="apo-status">${statuses}</div>` : ""}
-      ${slots ? `<div class="apo-slots">${slots}</div>` : ""}
+      <div class="apo-status">${death}${statusRow(statusList, !!death)}</div>
+      ${game.settings.get(ID, "showSlots") ? `<div class="apo-slots">${slots}</div>` : ""}
     </div>
   </div>`;
 }
@@ -251,6 +265,7 @@ function render() {
   el.classList.toggle("hidden", !visible);
   el.classList.toggle("unlocked", state.unlocked);
   el.classList.toggle("horizontal", game.settings.get(ID, "orientation") === "horizontal");
+  el.classList.toggle("with-slots", !!game.settings.get(ID, "showSlots"));
   if ( !visible ) return;
 
   const activeId = getActiveCombatantActorId();
