@@ -19,7 +19,7 @@ https://github.com/Ascandir/Ascandir---Groupoverview/releases/latest/download/mo
 **Spieler (und SL):** Links in der Token-Werkzeugleiste gibt es zwei neue Knöpfe:
 
 - 👥 **Gruppenanzeige ein-/ausblenden**
-- ✥ **Entsperren** – danach das Fenster mit der Maus an die gewünschte Stelle ziehen, über den runden Griff unten rechts oder mit dem Mausrad skalieren. Mit **Fixieren** (oder erneutem Klick auf den Knopf) wird es wieder gesperrt.
+- ✥ **Entsperren** – danach das Fenster mit der Maus an die gewünschte Stelle ziehen, über den runden Griff unten rechts oder mit dem Mausrad skalieren. Ein erneuter Klick auf den Knopf sperrt es wieder.
 
 Position und Größe merkt sich jeder Spieler selbst.
 

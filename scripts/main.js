@@ -232,7 +232,6 @@ function render() {
     <div class="apo-edit-bar">
       <span class="hint">${esc(L("UnlockHint"))}</span>
       <button type="button" data-action="reset" data-tooltip="${esc(L("Reset"))}"><i class="fa-solid fa-rotate-left"></i></button>
-      <button type="button" data-action="lock"><i class="fa-solid fa-lock"></i> ${esc(L("Lock"))}</button>
     </div>` : "";
 
   el.innerHTML = `${bar}<div class="apo-list">${list}</div>${state.unlocked ? `<div class="apo-resize"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></div>` : ""}`;
@@ -329,7 +328,6 @@ async function onClick(event) {
   const btn = event.target.closest("button[data-action]");
   if ( btn ) {
     event.preventDefault();
-    if ( btn.dataset.action === "lock" ) return setUnlocked(false);
     if ( btn.dataset.action === "reset" ) return game.settings.set(ID, "position", { ...DEFAULT_POS });
     return;
   }
