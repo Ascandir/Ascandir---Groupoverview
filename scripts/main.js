@@ -123,16 +123,18 @@ function canSeeDeathSaves(actor) {
   return actor.isOwner && !secretDeathSaves();
 }
 
-/** Zustände in einer festen Zeile: passt nicht alles hinein, gibt es ein „+N“ mit Tooltip. */
-function statusRow(list, withDeath) {
-  const room = withDeath ? 4 : 7;
-  const shown = list.length > room ? list.slice(0, room - 1) : list;
-  const rest = list.slice(shown.length);
-  let html = shown.map(s => `<img src="${esc(s.img)}" data-tooltip="${esc(s.name)}" alt="">`).join("");
-  if ( rest.length ) {
-    html += `<span class="more" data-tooltip="${esc(rest.map(r => r.name).join(", "))}">+${rest.length}</span>`;
-  }
-  return html;
+/** Zustände in einer festen Zeile: alle sichtbar, bei vielen rücken sie überlappend zusammen. */
+const STATUS_ROW_WIDTH = 158;
+const STATUS_ICON = 17;
+function statusRow(list) {
+  const n = list.length;
+  if ( !n ) return "";
+  const step = n > 1 ? Math.min(STATUS_ICON + 2, (STATUS_ROW_WIDTH - STATUS_ICON) / (n - 1)) : 0;
+  const gap = Math.round((step - STATUS_ICON) * 10) / 10;
+  return list.map((s, i) => {
+    const style = i ? ` style="margin-left:${gap}px"` : "";
+    return `<img src="${esc(s.img)}" data-tooltip="${esc(s.name)}" alt=""${style}>`;
+  }).join("");
 }
 
 function injuryLevel(actor, value, max) {
@@ -199,14 +201,14 @@ function memberHTML(baseActor, activeId) {
 
   return `
   <div class="apo-member ${baseActor.id === activeId ? "active" : ""} hp-${hpClass}" data-actor-id="${baseActor.id}">
-    <div class="apo-portrait"><img src="${esc(getPortrait(actor))}" alt=""></div>
+    <div class="apo-portrait"><img src="${esc(getPortrait(actor))}" alt="">${death}</div>
     <div class="apo-body">
       <div class="apo-head">
         <span class="apo-name">${esc(actor.name)}</span>
         <span class="apo-ac" data-tooltip="${esc(L("AC"))}"><i class="fa-solid fa-shield"></i>${esc(ac)}</span>
       </div>
       ${hpBlock}
-      <div class="apo-status">${death}${statusRow(statusList, !!death)}</div>
+      <div class="apo-status">${statusRow(statusList)}</div>
       ${game.settings.get(ID, "showSlots") ? `<div class="apo-slots">${slots}</div>` : ""}
     </div>
   </div>`;
