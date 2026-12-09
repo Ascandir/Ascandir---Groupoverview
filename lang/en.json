@@ -15,11 +15,34 @@
     "Slots": "Spell slots level {level}",
     "DeathSaves": "Death saves",
     "Settings": {
-      "Menu": { "Name": "Set party", "Label": "Edit party", "Hint": "Choose which characters appear in the party overview." },
-      "HpMode": { "Name": "Hit points for players", "Hint": "How players see the HP of other party members. Owners and the GM always see exact values.", "Exact": "Exact values", "Bar": "Bar only" },
-      "Orientation": { "Name": "Orientation", "Hint": "Show members stacked or side by side.", "Vertical": "Stacked", "Horizontal": "Side by side" },
-      "Portrait": { "Name": "Portrait source", "Hint": "Character sheet image or token image.", "Actor": "Character sheet", "Token": "Token" },
-      "ShowSlots": { "Name": "Show spell slots", "Hint": "Sets for all players whether spell slots are shown in the party overview." }
+      "Menu": {
+        "Name": "Set party",
+        "Label": "Edit party",
+        "Hint": "Choose which characters appear in the party overview."
+      },
+      "HpMode": {
+        "Name": "Hit points for players",
+        "Hint": "What players see for other party members: exact HP, the bar only, or only how badly the character is injured. Owners and the GM always see exact values.",
+        "Exact": "Exact values",
+        "Bar": "Bar only",
+        "Status": "Injury level only (text)"
+      },
+      "Orientation": {
+        "Name": "Orientation",
+        "Hint": "Show members stacked or side by side.",
+        "Vertical": "Stacked",
+        "Horizontal": "Side by side"
+      },
+      "Portrait": {
+        "Name": "Portrait source",
+        "Hint": "Character sheet image or token image.",
+        "Actor": "Character sheet",
+        "Token": "Token"
+      },
+      "ShowSlots": {
+        "Name": "Show spell slots",
+        "Hint": "Sets for all players whether spell slots are shown in the party overview."
+      }
     },
     "Editor": {
       "Title": "Set party",
@@ -28,6 +51,16 @@
       "FromParty": "Use primary dnd5e party",
       "NoParty": "No primary party is set in dnd5e.",
       "Save": "Save"
-    }
+    },
+    "Injury": {
+      "unhurt": "Unhurt",
+      "slight": "Slightly injured",
+      "injured": "Injured",
+      "badly": "Badly injured",
+      "critical": "Near death",
+      "down": "Down",
+      "dead": "Dead"
+    },
+    "HP": "HP"
   }
 }

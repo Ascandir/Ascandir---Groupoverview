@@ -15,11 +15,34 @@
     "Slots": "Zauberplätze Grad {level}",
     "DeathSaves": "Todesrettungswürfe",
     "Settings": {
-      "Menu": { "Name": "Gruppe festlegen", "Label": "Gruppe bearbeiten", "Hint": "Lege fest, welche Charaktere in der Gruppenanzeige erscheinen." },
-      "HpMode": { "Name": "Trefferpunkte für Spieler", "Hint": "Wie Spieler die TP der anderen Gruppenmitglieder sehen. Eigene Charaktere und der SL sehen immer die genauen Werte.", "Exact": "Genaue Werte", "Bar": "Nur Balken" },
-      "Orientation": { "Name": "Ausrichtung", "Hint": "Mitglieder untereinander oder nebeneinander anzeigen.", "Vertical": "Untereinander", "Horizontal": "Nebeneinander" },
-      "Portrait": { "Name": "Porträt-Quelle", "Hint": "Bild aus dem Charakterbogen oder das Token-Bild.", "Actor": "Charakterbogen", "Token": "Token" },
-      "ShowSlots": { "Name": "Zauberplätze anzeigen", "Hint": "Legt für alle Spieler fest, ob Zauberplätze in der Gruppenanzeige angezeigt werden." }
+      "Menu": {
+        "Name": "Gruppe festlegen",
+        "Label": "Gruppe bearbeiten",
+        "Hint": "Lege fest, welche Charaktere in der Gruppenanzeige erscheinen."
+      },
+      "HpMode": {
+        "Name": "Trefferpunkte für Spieler",
+        "Hint": "Was Spieler bei den anderen Gruppenmitgliedern sehen: genaue TP, nur den Balken oder nur, wie schwer der Charakter verletzt ist. Eigene Charaktere und der SL sehen immer die genauen Werte.",
+        "Exact": "Genaue Werte",
+        "Bar": "Nur Balken",
+        "Status": "Nur Verletzungsgrad (Text)"
+      },
+      "Orientation": {
+        "Name": "Ausrichtung",
+        "Hint": "Mitglieder untereinander oder nebeneinander anzeigen.",
+        "Vertical": "Untereinander",
+        "Horizontal": "Nebeneinander"
+      },
+      "Portrait": {
+        "Name": "Porträt-Quelle",
+        "Hint": "Bild aus dem Charakterbogen oder das Token-Bild.",
+        "Actor": "Charakterbogen",
+        "Token": "Token"
+      },
+      "ShowSlots": {
+        "Name": "Zauberplätze anzeigen",
+        "Hint": "Legt für alle Spieler fest, ob Zauberplätze in der Gruppenanzeige angezeigt werden."
+      }
     },
     "Editor": {
       "Title": "Gruppe festlegen",
@@ -28,6 +51,16 @@
       "FromParty": "Aus primärer dnd5e-Gruppe übernehmen",
       "NoParty": "Es ist keine primäre Gruppe in dnd5e festgelegt.",
       "Save": "Speichern"
-    }
+    },
+    "Injury": {
+      "unhurt": "Unverletzt",
+      "slight": "Leicht verletzt",
+      "injured": "Verletzt",
+      "badly": "Schwer verletzt",
+      "critical": "Dem Tode nahe",
+      "down": "Am Boden",
+      "dead": "Tot"
+    },
+    "HP": "TP"
   }
 }

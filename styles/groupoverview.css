@@ -215,3 +215,14 @@
 .apo-editor .apo-pick button { flex: 0 0 26px; width: 26px; height: 26px; padding: 0; margin: 0; }
 .apo-editor footer { display: flex; gap: 6px; }
 .apo-editor footer button { flex: 1; }
+
+/* Nur Verletzungsgrad (SL-Option) */
+.apo-hp.apo-injury { justify-content: flex-start; align-items: center; }
+.apo-hp.apo-injury .txt {
+  font-family: var(--ach-font-head);
+  font-size: 13px; letter-spacing: 0.3px;
+  color: var(--ach-text);
+}
+.apo-hp.apo-injury.injury-unhurt .txt { color: var(--ach-text-dim); }
+.apo-hp.apo-injury.injury-dead .txt,
+.apo-hp.apo-injury.injury-down .txt { font-style: italic; }

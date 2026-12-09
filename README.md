@@ -27,7 +27,7 @@ Im gesperrten Zustand: Klick auf eine Karte springt zum Token, Doppelklick öffn
 
 ## Einstellungen
 
-- **Trefferpunkte für Spieler** (SL): genaue Werte oder nur Balken. Eigene Charaktere und der SL sehen immer die Zahlen.
+- **Trefferpunkte für Spieler** (SL): genaue Werte, nur Balken oder nur Verletzungsgrad als Text (Unverletzt, Leicht verletzt, Verletzt, Schwer verletzt, Dem Tode nahe, Am Boden, Tot). Eigene Charaktere und der SL sehen immer die Zahlen.
 - **Ausrichtung** (pro Spieler): untereinander oder nebeneinander.
 - **Porträt-Quelle** (pro Spieler): Bild aus dem Charakterbogen oder Token-Bild.
 - **Zauberplätze anzeigen** (SL, gilt für alle).

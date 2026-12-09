@@ -110,6 +110,18 @@ function getActiveCombatantActorId() {
 /*  Darstellung                                 */
 /* -------------------------------------------- */
 
+function injuryLevel(actor, value, max) {
+  if ( actor.statuses?.has("dead") ) return "dead";
+  if ( max <= 0 ) return "unhurt";
+  if ( value <= 0 ) return "down";
+  const pct = value / max;
+  if ( pct >= 1 ) return "unhurt";
+  if ( pct > 0.75 ) return "slight";
+  if ( pct > 0.5 ) return "injured";
+  if ( pct > 0.25 ) return "badly";
+  return "critical";
+}
+
 function memberHTML(baseActor, activeId) {
   const actor = liveActor(baseActor);
   const hp = actor.system?.attributes?.hp ?? {};
@@ -146,6 +158,17 @@ function memberHTML(baseActor, activeId) {
     : "";
   const tempPct = Math.min(100, max ? temp / max * 100 : 0);
 
+  // SL-Option: Spieler sehen bei anderen nur eine Beschreibung des Verletzungsgrads
+  let hpBlock = `<div class="apo-hp">
+        <div class="fill" style="width:${pct}%"></div>
+        ${temp ? `<div class="tempfill" style="width:${tempPct}%"></div>` : ""}
+        <small>${esc(L("HP"))}</small>${hpText ? `<span class="txt">${hpText}</span>` : ""}
+      </div>`;
+  if ( !showExact && game.settings.get(ID, "hpMode") === "status" ) {
+    const lvl = injuryLevel(actor, value, max);
+    hpBlock = `<div class="apo-hp apo-injury injury-${lvl}"><span class="txt">${esc(L(`Injury.${lvl}`))}</span></div>`;
+  }
+
   return `
   <div class="apo-member ${baseActor.id === activeId ? "active" : ""} hp-${hpClass}" data-actor-id="${baseActor.id}">
     <div class="apo-portrait"><img src="${esc(getPortrait(actor))}" alt=""></div>
@@ -154,11 +177,7 @@ function memberHTML(baseActor, activeId) {
         <span class="apo-name">${esc(actor.name)}</span>
         <span class="apo-ac" data-tooltip="${esc(L("AC"))}"><i class="fa-solid fa-shield"></i>${esc(ac)}</span>
       </div>
-      <div class="apo-hp">
-        <div class="fill" style="width:${pct}%"></div>
-        ${temp ? `<div class="tempfill" style="width:${tempPct}%"></div>` : ""}
-        <small>TP</small>${hpText ? `<span class="txt">${hpText}</span>` : ""}
-      </div>
+      ${hpBlock}
       ${death}
       ${statuses ? `<div class="apo-status">${statuses}</div>` : ""}
       ${slots ? `<div class="apo-slots">${slots}</div>` : ""}
@@ -511,7 +530,7 @@ Hooks.once("init", () => {
   game.settings.register(ID, "hpMode", {
     name: "APO.Settings.HpMode.Name", hint: "APO.Settings.HpMode.Hint",
     scope: "world", config: true, type: String, default: "exact",
-    choices: { exact: "APO.Settings.HpMode.Exact", bar: "APO.Settings.HpMode.Bar" },
+    choices: { exact: "APO.Settings.HpMode.Exact", bar: "APO.Settings.HpMode.Bar", status: "APO.Settings.HpMode.Status" },
     onChange: scheduleRender
   });
   game.settings.register(ID, "orientation", {
