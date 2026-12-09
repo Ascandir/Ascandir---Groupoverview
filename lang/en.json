@@ -19,7 +19,7 @@
       "HpMode": { "Name": "Hit points for players", "Hint": "How players see the HP of other party members. Owners and the GM always see exact values.", "Exact": "Exact values", "Bar": "Bar only" },
       "Orientation": { "Name": "Orientation", "Hint": "Show members stacked or side by side.", "Vertical": "Stacked", "Horizontal": "Side by side" },
       "Portrait": { "Name": "Portrait source", "Hint": "Character sheet image or token image.", "Actor": "Character sheet", "Token": "Token" },
-      "ShowSlots": { "Name": "Show spell slots", "Hint": "Show spell slots in the party overview." }
+      "ShowSlots": { "Name": "Show spell slots", "Hint": "Sets for all players whether spell slots are shown in the party overview." }
     },
     "Editor": {
       "Title": "Set party",

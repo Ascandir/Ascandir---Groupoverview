@@ -528,7 +528,7 @@ Hooks.once("init", () => {
   });
   game.settings.register(ID, "showSlots", {
     name: "APO.Settings.ShowSlots.Name", hint: "APO.Settings.ShowSlots.Hint",
-    scope: "client", config: true, type: Boolean, default: true, onChange: scheduleRender
+    scope: "world", config: true, type: Boolean, default: true, onChange: scheduleRender
   });
   game.settings.register(ID, "visible", {
     scope: "client", config: false, type: Boolean, default: true, onChange: scheduleRender

@@ -19,7 +19,7 @@
       "HpMode": { "Name": "Trefferpunkte für Spieler", "Hint": "Wie Spieler die TP der anderen Gruppenmitglieder sehen. Eigene Charaktere und der SL sehen immer die genauen Werte.", "Exact": "Genaue Werte", "Bar": "Nur Balken" },
       "Orientation": { "Name": "Ausrichtung", "Hint": "Mitglieder untereinander oder nebeneinander anzeigen.", "Vertical": "Untereinander", "Horizontal": "Nebeneinander" },
       "Portrait": { "Name": "Porträt-Quelle", "Hint": "Bild aus dem Charakterbogen oder das Token-Bild.", "Actor": "Charakterbogen", "Token": "Token" },
-      "ShowSlots": { "Name": "Zauberplätze anzeigen", "Hint": "Zauberplätze in der Gruppenanzeige einblenden." }
+      "ShowSlots": { "Name": "Zauberplätze anzeigen", "Hint": "Legt für alle Spieler fest, ob Zauberplätze in der Gruppenanzeige angezeigt werden." }
     },
     "Editor": {
       "Title": "Gruppe festlegen",

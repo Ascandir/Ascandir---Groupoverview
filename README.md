@@ -30,4 +30,4 @@ Im gesperrten Zustand: Klick auf eine Karte springt zum Token, Doppelklick öffn
 - **Trefferpunkte für Spieler** (SL): genaue Werte oder nur Balken. Eigene Charaktere und der SL sehen immer die Zahlen.
 - **Ausrichtung** (pro Spieler): untereinander oder nebeneinander.
 - **Porträt-Quelle** (pro Spieler): Bild aus dem Charakterbogen oder Token-Bild.
-- **Zauberplätze anzeigen** (pro Spieler).
+- **Zauberplätze anzeigen** (SL, gilt für alle).
