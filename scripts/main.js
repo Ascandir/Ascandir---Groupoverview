@@ -118,6 +118,7 @@ function secretDeathSaves() {
 }
 
 function canSeeDeathSaves(actor) {
+  if ( !game.settings.get(ID, "showDeathSaves") ) return false;
   if ( game.user.isGM ) return true;
   return actor.isOwner && !secretDeathSaves();
 }
@@ -595,6 +596,10 @@ Hooks.once("init", () => {
     name: "APO.Settings.ShowSlots.Name", hint: "APO.Settings.ShowSlots.Hint",
     scope: "world", config: true, type: Boolean, default: true, onChange: scheduleRender
   });
+  game.settings.register(ID, "showDeathSaves", {
+    name: "APO.Settings.ShowDeath.Name", hint: "APO.Settings.ShowDeath.Hint",
+    scope: "world", config: true, type: Boolean, default: false, onChange: scheduleRender
+  });
   game.settings.register(ID, "visible", {
     scope: "client", config: false, type: Boolean, default: true, onChange: scheduleRender
   });
@@ -604,7 +609,7 @@ Hooks.once("init", () => {
 });
 
 /* SL-Einstellungen (TP-Anzeige, Zauberplätze) vor Spielern komplett verbergen */
-const GM_ONLY = ["hpMode", "showSlots"];
+const GM_ONLY = ["hpMode", "showSlots", "showDeathSaves"];
 Hooks.on("renderSettingsConfig", (app, html) => {
   if ( game.user.isGM ) return;
   const root = html instanceof HTMLElement ? html : html?.[0];

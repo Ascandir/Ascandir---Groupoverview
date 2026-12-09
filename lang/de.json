@@ -47,6 +47,10 @@
         "Name": "Gruppenfenster verschieben",
         "Label": "Fenster verschieben",
         "Hint": "Entsperrt die Gruppenanzeige, damit du sie verschieben und skalieren kannst. Fixiert wird sie über den Knopf links in der Werkzeugleiste."
+      },
+      "ShowDeath": {
+        "Name": "Todesrettungswürfe anzeigen",
+        "Hint": "Zeigt bei 0 TP die Todesrettungswürfe in der Gruppenanzeige (SL und Besitzer des Charakters). Sind im Modul Automations geheime Todesrettungswürfe aktiv, sieht sie nur der SL. Aus = niemand sieht sie in der Übersicht."
       }
     },
     "Editor": {
