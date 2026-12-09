@@ -1,0 +1,138 @@
+/* Ascandir - Groupoverview */
+
+#ascandir-party-overview {
+  --apo-bg: rgba(18, 18, 22, 0.78);
+  --apo-border: rgba(255, 255, 255, 0.10);
+  --apo-text: #e8e6e3;
+  --apo-dim: #9a968f;
+  --apo-accent: #c9a45c;
+  --apo-hp-ok: #5aa864;
+  --apo-hp-hurt: #c9a43a;
+  --apo-hp-crit: #c4553f;
+  --apo-temp: #4f8fd6;
+
+  position: fixed;
+  z-index: 35;
+  transform-origin: top left;
+  color: var(--apo-text);
+  font-family: var(--font-primary, "Signika"), sans-serif;
+  font-size: 12px;
+  user-select: none;
+  pointer-events: auto;
+}
+#ascandir-party-overview.hidden,
+#ascandir-party-overview.empty { display: none; }
+
+.apo-list { display: flex; flex-direction: column; gap: 4px; }
+#ascandir-party-overview.horizontal .apo-list { flex-direction: row; align-items: flex-start; }
+
+/* Mitglied */
+.apo-member {
+  display: flex;
+  gap: 8px;
+  width: 230px;
+  padding: 5px 7px 5px 5px;
+  background: var(--apo-bg);
+  border: 1px solid var(--apo-border);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.apo-member:hover { border-color: rgba(255, 255, 255, 0.28); }
+.apo-member.active { border-color: var(--apo-accent); box-shadow: 0 0 0 1px var(--apo-accent), 0 2px 6px rgba(0, 0, 0, 0.35); }
+.apo-member.hp-down .apo-portrait img { filter: grayscale(1) brightness(0.6); }
+
+.apo-portrait { flex: 0 0 44px; height: 44px; }
+.apo-portrait img {
+  width: 44px; height: 44px;
+  object-fit: cover; object-position: top;
+  border: none; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 1px var(--apo-border);
+}
+
+.apo-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.apo-head { display: flex; align-items: center; gap: 6px; }
+.apo-name { flex: 1; min-width: 0; font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.apo-ac { display: inline-flex; align-items: center; gap: 3px; color: var(--apo-dim); font-weight: 600; }
+.apo-ac i { font-size: 10px; }
+
+/* Trefferpunkte */
+.apo-hp { display: flex; align-items: center; gap: 6px; }
+.apo-hp .bar {
+  position: relative; flex: 1; height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px; overflow: hidden;
+}
+.apo-hp .fill { position: absolute; inset: 0 auto 0 0; background: var(--apo-hp-ok); transition: width 0.3s ease, background 0.3s; }
+.apo-hp .tempfill { position: absolute; inset: auto auto 0 0; height: 2px; background: var(--apo-temp); }
+.hp-hurt .apo-hp .fill { background: var(--apo-hp-hurt); }
+.hp-crit .apo-hp .fill, .hp-down .apo-hp .fill { background: var(--apo-hp-crit); }
+.apo-hp .txt { font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.apo-hp .temp { color: var(--apo-temp); }
+
+/* Todesrettungswürfe */
+.apo-death { display: flex; gap: 8px; }
+.apo-death span { display: flex; gap: 2px; }
+.apo-death i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--apo-dim); }
+.apo-death .succ i.on { background: var(--apo-hp-ok); border-color: var(--apo-hp-ok); }
+.apo-death .fail i.on { background: var(--apo-hp-crit); border-color: var(--apo-hp-crit); }
+
+/* Zustände */
+.apo-status { display: flex; flex-wrap: wrap; gap: 2px; }
+.apo-status img { width: 16px; height: 16px; border: none; border-radius: 3px; background: rgba(0, 0, 0, 0.35); }
+
+/* Zauberplätze */
+.apo-slots { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.apo-slot, .apo-slots .slot { display: inline-flex; align-items: center; gap: 2px; }
+.apo-slots b { font-size: 9px; font-weight: 600; color: var(--apo-dim); margin-right: 1px; }
+.apo-slots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--apo-accent); opacity: 0.6; }
+.apo-slots i.on { background: var(--apo-accent); opacity: 1; }
+
+.apo-empty {
+  padding: 8px 10px; background: var(--apo-bg); border: 1px dashed var(--apo-border);
+  border-radius: 6px; color: var(--apo-dim); width: 230px;
+}
+
+/* Entsperrt */
+#ascandir-party-overview.unlocked {
+  outline: 2px dashed var(--apo-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+  cursor: move;
+}
+#ascandir-party-overview.unlocked .apo-member { cursor: move; }
+.apo-edit-bar {
+  display: flex; align-items: center; gap: 4px;
+  margin-bottom: 4px; padding: 3px 4px 3px 8px;
+  background: var(--apo-bg); border: 1px solid var(--apo-accent); border-radius: 6px;
+}
+.apo-edit-bar .hint { flex: 1; font-size: 10px; color: var(--apo-dim); }
+.apo-edit-bar button {
+  flex: 0 0 auto; width: auto; height: 22px; line-height: 20px;
+  padding: 0 8px; margin: 0; font-size: 11px;
+  color: var(--apo-text); background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--apo-border); border-radius: 4px; cursor: pointer;
+}
+.apo-edit-bar button:hover { border-color: var(--apo-accent); }
+.apo-resize {
+  position: absolute; right: -12px; bottom: -12px;
+  width: 20px; height: 20px; display: grid; place-items: center;
+  background: var(--apo-accent); color: #1a1a1a; border-radius: 50%;
+  font-size: 10px; cursor: nwse-resize;
+}
+.apo-resize i { transform: rotate(90deg); }
+
+/* SL-Editor */
+.apo-editor .window-content { display: flex; flex-direction: column; gap: 8px; }
+.apo-editor .hint { margin: 0; color: var(--color-text-secondary, #888); font-size: var(--font-size-12, 12px); }
+.apo-editor .npc { display: flex; align-items: center; gap: 6px; }
+.apo-editor .apo-pick { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.apo-editor .apo-pick li { display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-radius: 4px; opacity: 0.65; }
+.apo-editor .apo-pick li.in { opacity: 1; background: rgba(127, 127, 127, 0.12); }
+.apo-editor .apo-pick img { width: 28px; height: 28px; border: none; border-radius: 50%; object-fit: cover; object-position: top; }
+.apo-editor .apo-pick .name { flex: 1; }
+.apo-editor .apo-pick button { flex: 0 0 26px; width: 26px; height: 26px; padding: 0; margin: 0; }
+.apo-editor footer { display: flex; gap: 6px; }
+.apo-editor footer button { flex: 1; }

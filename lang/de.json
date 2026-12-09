@@ -1,0 +1,33 @@
+{
+  "APO": {
+    "Title": "Gruppe",
+    "Tool": {
+      "Show": "Gruppenanzeige ein-/ausblenden",
+      "Unlock": "Gruppenanzeige entsperren (verschieben & skalieren)"
+    },
+    "Lock": "Fixieren",
+    "Reset": "Position zurücksetzen",
+    "UnlockHint": "Ziehen zum Verschieben · Ecke oder Mausrad zum Skalieren",
+    "Empty": "Der SL hat noch keine Gruppe festgelegt.",
+    "Temp": "Temporäre TP",
+    "AC": "Rüstungsklasse",
+    "Pact": "Paktmagie",
+    "Slots": "Zauberplätze Grad {level}",
+    "DeathSaves": "Todesrettungswürfe",
+    "Settings": {
+      "Menu": { "Name": "Gruppe festlegen", "Label": "Gruppe bearbeiten", "Hint": "Lege fest, welche Charaktere in der Gruppenanzeige erscheinen." },
+      "HpMode": { "Name": "Trefferpunkte für Spieler", "Hint": "Wie Spieler die TP der anderen Gruppenmitglieder sehen. Eigene Charaktere und der SL sehen immer die genauen Werte.", "Exact": "Genaue Werte", "Bar": "Nur Balken" },
+      "Orientation": { "Name": "Ausrichtung", "Hint": "Mitglieder untereinander oder nebeneinander anzeigen.", "Vertical": "Untereinander", "Horizontal": "Nebeneinander" },
+      "Portrait": { "Name": "Porträt-Quelle", "Hint": "Bild aus dem Charakterbogen oder das Token-Bild.", "Actor": "Charakterbogen", "Token": "Token" },
+      "ShowSlots": { "Name": "Zauberplätze anzeigen", "Hint": "Zauberplätze in der Gruppenanzeige einblenden." }
+    },
+    "Editor": {
+      "Title": "Gruppe festlegen",
+      "Hint": "Haken setzen = in der Gruppe. Mit den Pfeilen änderst du die Reihenfolge.",
+      "ShowNpc": "Auch NSC auflisten",
+      "FromParty": "Aus primärer dnd5e-Gruppe übernehmen",
+      "NoParty": "Es ist keine primäre Gruppe in dnd5e festgelegt.",
+      "Save": "Speichern"
+    }
+  }
+}
