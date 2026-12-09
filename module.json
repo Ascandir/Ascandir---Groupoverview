@@ -2,7 +2,7 @@
   "id": "ascandir-groupoverview",
   "title": "Ascandir - Groupoverview",
   "description": "Schlichte Gruppenanzeige: Porträt, Name, Trefferpunkte, RK, Zustände und Zauberplätze der Spielergruppe. Der SL legt die Gruppe fest, jeder Spieler kann das Fenster entsperren, frei verschieben, skalieren und wieder fixieren.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "authors": [
     {
       "name": "Ascandir"
